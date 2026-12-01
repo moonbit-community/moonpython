@@ -7,18 +7,20 @@
 
 ///|
 /// Source span for errors and diagnostics
+#derive(ToJson)
 pub(all) struct Span {
   start : Int32
   end : Int32
   line : Int32
   column : Int32
-} derive(ToJson)
+}
 
 ///|
 pub extend Span with ToJson::{to_json}
 
 ///|
 /// Literal values that appear in source code
+#derive(ToJson)
 pub enum Literal {
   None
   Bool(Bool)
@@ -27,25 +29,27 @@ pub enum Literal {
   Complex(Double, Double)
   Str(String)
   Bytes(Array[Int32])
-} derive(ToJson)
+}
 
 ///|
 pub extend Literal with ToJson::{to_json}
 
 ///|
 /// Unary operators
+#derive(ToJson)
 pub enum UnaryOp {
   Pos
   Neg
   Not
   Invert
-} derive(ToJson)
+}
 
 ///|
 pub extend UnaryOp with ToJson::{to_json}
 
 ///|
 /// Binary operators
+#derive(ToJson)
 pub enum BinaryOp {
   Add
   Sub
@@ -60,23 +64,25 @@ pub enum BinaryOp {
   BitAnd
   BitXor
   BitOr
-} derive(ToJson)
+}
 
 ///|
 pub extend BinaryOp with ToJson::{to_json}
 
 ///|
 /// Boolean operators
+#derive(ToJson)
 pub enum BoolOp {
   And
   Or
-} derive(ToJson)
+}
 
 ///|
 pub extend BoolOp with ToJson::{to_json}
 
 ///|
 /// Comparison operators
+#derive(ToJson)
 pub enum CompareOp {
   Eq
   NotEq
@@ -88,26 +94,28 @@ pub enum CompareOp {
   NotIn
   Is
   IsNot
-} derive(ToJson)
+}
 
 ///|
 pub extend CompareOp with ToJson::{to_json}
 
 ///|
 /// A comprehension clause: `for <targets> in <iter>` (optionally `async for`).
+#derive(ToJson)
 pub struct CompClause {
   is_async : Bool
   targets : Array[String]
   target : Target
   iter : Expr
   filters : Array[Expr]
-} derive(ToJson)
+}
 
 ///|
 pub extend CompClause with ToJson::{to_json}
 
 ///|
 /// Expression nodes
+#derive(ToJson)
 pub enum Expr {
   Literal(Literal)
   Name(String)
@@ -120,7 +128,7 @@ pub enum Expr {
     key~ : Expr,
     value~ : Expr,
     clauses~ : Array[CompClause],
-    filters~ : Array[Expr]
+    filters~ : Array[Expr],
   )
   Set(Array[Expr])
   SetComp(elt~ : Expr, clauses~ : Array[CompClause], filters~ : Array[Expr])
@@ -143,13 +151,14 @@ pub enum Expr {
   BoolOp(op~ : BoolOp, values~ : Array[Expr])
   Compare(left~ : Expr, ops~ : Array[CompareOp], comparators~ : Array[Expr])
   WithSpan(span~ : Span, expr~ : Expr)
-} derive(ToJson)
+}
 
 ///|
 pub extend Expr with ToJson::{to_json}
 
 ///|
 /// Assignment targets
+#derive(ToJson)
 pub enum Target {
   Name(String)
   Tuple(Array[Target])
@@ -157,39 +166,42 @@ pub enum Target {
   Starred(Target)
   Attribute(value~ : Expr, attr~ : String)
   Subscript(value~ : Expr, index~ : Expr)
-} derive(ToJson)
+}
 
 ///|
 pub extend Target with ToJson::{to_json}
 
 ///|
 /// Match statement patterns (minimal)
+#derive(ToJson)
 pub enum Pattern {
   Wildcard
   Literal(Literal)
   Name(String)
   TypeCapture(type_name~ : String, name~ : String)
   Tuple(Array[Pattern])
-} derive(ToJson)
+}
 
 ///|
 pub extend Pattern with ToJson::{to_json}
 
 ///|
 /// Try/except handler (supports except*)
+#derive(ToJson)
 pub struct ExceptHandler {
   span : Span
   is_star : Bool
   exc : Expr?
   name : String?
   body : Array[Stmt]
-} derive(ToJson)
+}
 
 ///|
 pub extend ExceptHandler with ToJson::{to_json}
 
 ///|
 /// Statement nodes
+#derive(ToJson)
 pub enum Stmt {
   ExprStmt(Expr)
   Assign(target~ : Target, value~ : Expr)
@@ -206,13 +218,13 @@ pub enum Stmt {
     target~ : Target,
     iter~ : Expr,
     body~ : Array[Stmt],
-    else_body~ : Array[Stmt]
+    else_body~ : Array[Stmt],
   )
   AsyncFor(
     target~ : Target,
     iter~ : Expr,
     body~ : Array[Stmt],
-    else_body~ : Array[Stmt]
+    else_body~ : Array[Stmt],
   )
   Break
   Continue
@@ -226,7 +238,7 @@ pub enum Stmt {
     return_annotation~ : Expr?,
     body~ : Array[Stmt],
     is_generator~ : Bool,
-    is_async~ : Bool
+    is_async~ : Bool,
   )
   Pass
   Global(Array[String])
@@ -242,7 +254,7 @@ pub enum Stmt {
     body~ : Array[Stmt],
     handlers~ : Array[ExceptHandler],
     else_body~ : Array[Stmt],
-    finally_body~ : Array[Stmt]
+    finally_body~ : Array[Stmt],
   )
   Class(
     name~ : String,
@@ -250,48 +262,52 @@ pub enum Stmt {
     type_params~ : Array[String],
     bases~ : Array[Expr],
     keywords~ : Array[(String, Expr)],
-    body~ : Array[Stmt]
+    body~ : Array[Stmt],
   )
   WithSpan(span~ : Span, stmt~ : Stmt)
-} derive(ToJson)
+}
 
 ///|
 pub extend Stmt with ToJson::{to_json}
 
 ///|
 /// Parsed module
+#derive(ToJson)
 pub struct Module {
   body : Array[Stmt]
-} derive(ToJson)
+}
 
 ///|
 pub extend Module with ToJson::{to_json}
 
 ///|
 /// Parse error categories
+#derive(ToJson)
 pub(all) enum ParseErrorKind {
   Syntax
   Indentation
   UnexpectedToken
   UnexpectedEof
-} derive(ToJson)
+}
 
 ///|
 pub extend ParseErrorKind with ToJson::{to_json}
 
 ///|
 /// Parse error details
+#derive(ToJson)
 pub(all) struct ParseError {
   kind : ParseErrorKind
   message : String
   span : Span
-} derive(ToJson)
+}
 
 ///|
 pub extend ParseError with ToJson::{to_json}
 
 ///|
 /// Runtime error categories
+#derive(ToJson)
 pub(all) enum RuntimeErrorKind {
   Name
   Type
@@ -301,13 +317,14 @@ pub(all) enum RuntimeErrorKind {
   ZeroDivision
   NotImplemented
   Runtime
-} derive(ToJson)
+}
 
 ///|
 pub extend RuntimeErrorKind with ToJson::{to_json}
 
 ///|
 /// Runtime error details
+#derive(ToJson)
 pub(all) struct RuntimeError {
   kind : RuntimeErrorKind
   message : String
@@ -320,20 +337,21 @@ pub(all) struct RuntimeError {
   exc_cause : Value?
   exc_context : Value?
   exc_suppress_context : Bool
-} derive(ToJson)
+}
 
 ///|
 pub extend RuntimeError with ToJson::{to_json}
 
 ///|
 /// Traceback frame data captured at runtime
+#derive(ToJson)
 pub(all) struct TracebackFrame {
   name : String
   filename : String
   line : Int32
   column : Int32
   end_column : Int32
-} derive(ToJson)
+}
 
 ///|
 pub extend TracebackFrame with ToJson::{to_json}
@@ -343,10 +361,11 @@ pub extend TracebackFrame with ToJson::{to_json}
 ///
 /// This is captured at raise-time so traceback formatting (e.g. suggestions in
 /// Lib/traceback.py) can access locals/globals even after stack unwinding.
+#derive(ToJson)
 pub(all) struct TracebackEnv {
   locals : Array[(String, Value)]
   globals : Array[(String, Value)]
-} derive(ToJson)
+}
 
 ///|
 pub extend TracebackEnv with ToJson::{to_json}
@@ -359,17 +378,19 @@ pub suberror MpythonError {
 
 ///|
 /// Test result from running a test directory
+#derive(ToJson)
 pub struct TestResult {
   passed : Int32
   failed : Int32
   errors : Array[String]
-} derive(ToJson)
+}
 
 ///|
 pub extend TestResult with ToJson::{to_json}
 
 ///|
 /// Interpreter configuration
+#derive(ToJson)
 pub struct Config {
   max_recursion : Int32
   traceback_limit : Int32
@@ -392,13 +413,14 @@ pub struct Config {
   argv : Array[String]
   /// Path of the "main" script being executed (CLI-only).
   main_path : String?
-} derive(ToJson)
+}
 
 ///|
 pub extend Config with ToJson::{to_json}
 
 ///|
 /// Runtime values
+#derive(ToJson)
 pub struct FunctionValue {
   name : String
   params : Array[String]
@@ -407,7 +429,7 @@ pub struct FunctionValue {
   is_generator : Bool
   is_async : Bool
   closure : Array[(String, Value)]
-} derive(ToJson)
+}
 
 ///|
 pub extend FunctionValue with ToJson::{to_json}
@@ -416,37 +438,41 @@ pub extend FunctionValue with ToJson::{to_json}
 /// A Python class object (minimal)
 ///
 /// `dict` is the class namespace holding methods and attributes.
+#derive(ToJson)
 pub struct ClassValue {
   name : String
   bases : Array[Value]
   dict : Array[(String, Value)]
-} derive(ToJson)
+}
 
 ///|
 pub extend ClassValue with ToJson::{to_json}
 
 ///|
 /// A Python instance object (minimal)
+#derive(ToJson)
 pub struct InstanceValue {
   class : ClassValue
   dict : Array[(String, Value)]
-} derive(ToJson)
+}
 
 ///|
 pub extend InstanceValue with ToJson::{to_json}
 
 ///|
 /// A bound method (minimal descriptor result)
+#derive(ToJson)
 pub struct BoundMethodValue {
   function : FunctionValue
   self : Value
-} derive(ToJson)
+}
 
 ///|
 pub extend BoundMethodValue with ToJson::{to_json}
 
 ///|
 /// Runtime values available to user code
+#derive(ToJson)
 pub enum Value {
   None
   Bool(Bool)
@@ -465,19 +491,20 @@ pub enum Value {
   Class(ClassValue)
   Instance(InstanceValue)
   BoundMethod(BoundMethodValue)
-} derive(ToJson)
+}
 
 ///|
 pub extend Value with ToJson::{to_json}
 
 ///|
 /// Results produced after executing code
+#derive(ToJson)
 pub struct RunResult {
   value : Value
   stdout : String
   stderr : String
   globals : Array[(String, Value)]
-} derive(ToJson)
+}
 
 ///|
 pub extend RunResult with ToJson::{to_json}

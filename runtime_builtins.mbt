@@ -364,12 +364,13 @@ fn collect_items_from_iterable(
 }
 
 ///|
+#derive(Eq)
 priv enum SortKind {
   Number
   String
   Tuple
   List
-} derive(Eq)
+}
 
 ///|
 fn sort_kind_for_sorted(value : Value) -> SortKind? {

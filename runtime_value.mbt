@@ -1149,7 +1149,7 @@ fn bigint_to_double_checked(v : @bigint.BigInt) -> Result[Double, RuntimeError] 
   // This matches CPython's round-to-nearest, ties-to-even behavior.
   if nbits <= 64 {
     let u = abs.to_uint64()
-    let d = Double::convert_uint64(u)
+    let d = u.to_double()
     return Ok(if neg { -d } else { d })
   }
 

@@ -3,6 +3,7 @@ package "moonbit-community/moonpython"
 
 import {
   "moonbitlang/core/bigint",
+  "moonbitlang/core/json",
   "moonbitlang/core/ref",
 }
 
@@ -150,6 +151,7 @@ pub(all) enum BcOp {
   ReturnValue
 }
 
+#derive(@json.ToJson)
 pub enum BinaryOp {
   Add
   Sub
@@ -164,37 +166,42 @@ pub enum BinaryOp {
   BitAnd
   BitXor
   BitOr
-} derive(ToJson)
-pub fn BinaryOp::to_json(Self) -> Json
+}
+pub fn BinaryOp::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub enum BoolOp {
   And
   Or
-} derive(ToJson)
-pub fn BoolOp::to_json(Self) -> Json
+}
+pub fn BoolOp::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub struct BoundMethodValue {
   function : FunctionValue
   self : Value
-} derive(ToJson)
-pub fn BoundMethodValue::to_json(Self) -> Json
+}
+pub fn BoundMethodValue::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub struct ClassValue {
   name : String
   bases : Array[Value]
   dict : Array[(String, Value)]
-} derive(ToJson)
-pub fn ClassValue::to_json(Self) -> Json
+}
+pub fn ClassValue::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub struct CompClause {
   is_async : Bool
   targets : Array[String]
   target : Target
   iter : Expr
   filters : Array[Expr]
-} derive(ToJson)
-pub fn CompClause::to_json(Self) -> Json
+}
+pub fn CompClause::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub enum CompareOp {
   Eq
   NotEq
@@ -206,9 +213,10 @@ pub enum CompareOp {
   NotIn
   Is
   IsNot
-} derive(ToJson)
-pub fn CompareOp::to_json(Self) -> Json
+}
+pub fn CompareOp::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub struct Config {
   max_recursion : Int32
   traceback_limit : Int32
@@ -218,21 +226,23 @@ pub struct Config {
   import_paths : Array[String]
   argv : Array[String]
   main_path : String?
-} derive(ToJson)
+}
 pub fn Config::default() -> Self
 pub fn Config::for_cli(Array[String], String?, Array[String]) -> Self
-pub fn Config::to_json(Self) -> Json
+pub fn Config::to_json(Self) -> @json.Json
 pub fn Config::with_bytecode_strict(Self, Bool) -> Self
 
+#derive(@json.ToJson)
 pub struct ExceptHandler {
   span : Span
   is_star : Bool
   exc : Expr?
   name : String?
   body : Array[Stmt]
-} derive(ToJson)
-pub fn ExceptHandler::to_json(Self) -> Json
+}
+pub fn ExceptHandler::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub enum Expr {
   Literal(Literal)
   Name(String)
@@ -263,9 +273,10 @@ pub enum Expr {
   BoolOp(op~ : BoolOp, values~ : Array[Expr])
   Compare(left~ : Expr, ops~ : Array[CompareOp], comparators~ : Array[Expr])
   WithSpan(span~ : Span, expr~ : Expr)
-} derive(ToJson)
-pub fn Expr::to_json(Self) -> Json
+}
+pub fn Expr::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub struct FunctionValue {
   name : String
   params : Array[String]
@@ -274,8 +285,8 @@ pub struct FunctionValue {
   is_generator : Bool
   is_async : Bool
   closure : Array[(String, Value)]
-} derive(ToJson)
-pub fn FunctionValue::to_json(Self) -> Json
+}
+pub fn FunctionValue::to_json(Self) -> @json.Json
 
 pub(all) struct GenExpSpec {
   elt : Expr
@@ -283,11 +294,12 @@ pub(all) struct GenExpSpec {
   filters : Array[Expr]
 }
 
+#derive(@json.ToJson)
 pub struct InstanceValue {
   class : ClassValue
   dict : Array[(String, Value)]
-} derive(ToJson)
-pub fn InstanceValue::to_json(Self) -> Json
+}
+pub fn InstanceValue::to_json(Self) -> @json.Json
 
 pub struct Interpreter {
   config : Config
@@ -310,6 +322,7 @@ pub fn Interpreter::with_builtins(Array[(String, Value)], Config) -> Self
 pub fn Interpreter::with_config(Config) -> Self
 pub fn Interpreter::with_io(Config, MockIO) -> Self
 
+#derive(@json.ToJson)
 pub enum Literal {
   None
   Bool(Bool)
@@ -318,8 +331,8 @@ pub enum Literal {
   Complex(Double, Double)
   Str(String)
   Bytes(Array[Int32])
-} derive(ToJson)
-pub fn Literal::to_json(Self) -> Json
+}
+pub fn Literal::to_json(Self) -> @json.Json
 
 pub struct MockIO {
   stdin : Array[String]
@@ -334,43 +347,49 @@ pub fn MockIO::take_stdout(Self) -> String
 pub fn MockIO::write_stderr(Self, String) -> Unit
 pub fn MockIO::write_stdout(Self, String) -> Unit
 
+#derive(@json.ToJson)
 pub struct Module {
   body : Array[Stmt]
-} derive(ToJson)
-pub fn Module::to_json(Self) -> Json
+}
+pub fn Module::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub(all) struct ParseError {
   kind : ParseErrorKind
   message : String
   span : Span
-} derive(ToJson)
-pub fn ParseError::to_json(Self) -> Json
+}
+pub fn ParseError::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub(all) enum ParseErrorKind {
   Syntax
   Indentation
   UnexpectedToken
   UnexpectedEof
-} derive(ToJson)
-pub fn ParseErrorKind::to_json(Self) -> Json
+}
+pub fn ParseErrorKind::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub enum Pattern {
   Wildcard
   Literal(Literal)
   Name(String)
   TypeCapture(type_name~ : String, name~ : String)
   Tuple(Array[Pattern])
-} derive(ToJson)
-pub fn Pattern::to_json(Self) -> Json
+}
+pub fn Pattern::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub struct RunResult {
   value : Value
   stdout : String
   stderr : String
   globals : Array[(String, Value)]
-} derive(ToJson)
-pub fn RunResult::to_json(Self) -> Json
+}
+pub fn RunResult::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub(all) struct RuntimeError {
   kind : RuntimeErrorKind
   message : String
@@ -383,9 +402,10 @@ pub(all) struct RuntimeError {
   exc_cause : Value?
   exc_context : Value?
   exc_suppress_context : Bool
-} derive(ToJson)
-pub fn RuntimeError::to_json(Self) -> Json
+}
+pub fn RuntimeError::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub(all) enum RuntimeErrorKind {
   Name
   Type
@@ -395,17 +415,19 @@ pub(all) enum RuntimeErrorKind {
   ZeroDivision
   NotImplemented
   Runtime
-} derive(ToJson)
-pub fn RuntimeErrorKind::to_json(Self) -> Json
+}
+pub fn RuntimeErrorKind::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub(all) struct Span {
   start : Int32
   end : Int32
   line : Int32
   column : Int32
-} derive(ToJson)
-pub fn Span::to_json(Self) -> Json
+}
+pub fn Span::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub enum Stmt {
   ExprStmt(Expr)
   Assign(target~ : Target, value~ : Expr)
@@ -436,9 +458,10 @@ pub enum Stmt {
   Try(body~ : Array[Stmt], handlers~ : Array[ExceptHandler], else_body~ : Array[Stmt], finally_body~ : Array[Stmt])
   Class(name~ : String, decorators~ : Array[Expr], type_params~ : Array[String], bases~ : Array[Expr], keywords~ : Array[(String, Expr)], body~ : Array[Stmt])
   WithSpan(span~ : Span, stmt~ : Stmt)
-} derive(ToJson)
-pub fn Stmt::to_json(Self) -> Json
+}
+pub fn Stmt::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub enum Target {
   Name(String)
   Tuple(Array[Target])
@@ -446,39 +469,44 @@ pub enum Target {
   Starred(Target)
   Attribute(value~ : Expr, attr~ : String)
   Subscript(value~ : Expr, index~ : Expr)
-} derive(ToJson)
-pub fn Target::to_json(Self) -> Json
+}
+pub fn Target::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub struct TestResult {
   passed : Int32
   failed : Int32
   errors : Array[String]
-} derive(ToJson)
-pub fn TestResult::to_json(Self) -> Json
+}
+pub fn TestResult::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub(all) struct TracebackEnv {
   locals : Array[(String, Value)]
   globals : Array[(String, Value)]
-} derive(ToJson)
-pub fn TracebackEnv::to_json(Self) -> Json
+}
+pub fn TracebackEnv::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub(all) struct TracebackFrame {
   name : String
   filename : String
   line : Int32
   column : Int32
   end_column : Int32
-} derive(ToJson)
-pub fn TracebackFrame::to_json(Self) -> Json
+}
+pub fn TracebackFrame::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub enum UnaryOp {
   Pos
   Neg
   Not
   Invert
-} derive(ToJson)
-pub fn UnaryOp::to_json(Self) -> Json
+}
+pub fn UnaryOp::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
 pub enum Value {
   None
   Bool(Bool)
@@ -497,8 +525,8 @@ pub enum Value {
   Class(ClassValue)
   Instance(InstanceValue)
   BoundMethod(BoundMethodValue)
-} derive(ToJson)
-pub fn Value::to_json(Self) -> Json
+}
+pub fn Value::to_json(Self) -> @json.Json
 
 // Type aliases
 

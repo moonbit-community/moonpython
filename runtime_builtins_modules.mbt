@@ -2536,10 +2536,11 @@ fn struct_parse_format(fmt : String) -> Result[(Int32, Int32), RuntimeError] {
 }
 
 ///|
+#derive(Eq)
 priv enum StructEndian {
   Little
   Big
-} derive(Eq)
+}
 
 ///|
 fn struct_parse_format_detail(
@@ -3343,7 +3344,7 @@ fn gc_id_to_mark_key(id : @bigint.BigInt) -> Int32? {
 ///|
 fn gc_marked_add(marked : @hashset.HashSet[Int32], id : @bigint.BigInt) -> Bool {
   match gc_id_to_mark_key(id) {
-    Some(key) => marked.add_and_check(key)
+    Some(key) => marked.insert_and_check(key)
     None => false
   }
 }

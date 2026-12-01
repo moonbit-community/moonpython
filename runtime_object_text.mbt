@@ -60,11 +60,12 @@ fn is_python_whitespace(c : Char) -> Bool {
 }
 
 ///|
+#derive(Eq)
 priv enum StripMode {
   Both
   Left
   Right
-} derive(Eq)
+}
 
 ///|
 fn parse_strip_chars(

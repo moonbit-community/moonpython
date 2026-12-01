@@ -2,6 +2,7 @@
 /// Lexer for the moonpython interpreter.
 
 ///|
+#derive(Eq)
 priv enum TokenKind {
   IntLit(@bigint.BigInt)
   FloatLit(Double)
@@ -73,7 +74,7 @@ priv enum TokenKind {
   Continue
   Invalid
   Eof
-} derive(Eq)
+}
 
 ///|
 priv struct Token {
