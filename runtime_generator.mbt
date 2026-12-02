@@ -15,7 +15,7 @@ priv enum GenFrame {
     else_body~ : Array[Stmt],
     broke~ : Bool,
     done~ : Bool,
-    loop_depth~ : Int32
+    loop_depth~ : Int32,
   )
   While(
     condition~ : Expr,
@@ -23,7 +23,7 @@ priv enum GenFrame {
     else_body~ : Array[Stmt],
     broke~ : Bool,
     done~ : Bool,
-    loop_depth~ : Int32
+    loop_depth~ : Int32,
   )
   YieldFrom(iterator~ : Value)
   WithExit(exit~ : Value)
@@ -34,7 +34,7 @@ priv enum GenFrame {
     phase~ : Int32,
     pending~ : RuntimeError?,
     handler_active~ : Bool,
-    loop_depth~ : Int32
+    loop_depth~ : Int32,
   )
 }
 
@@ -316,7 +316,7 @@ fn generator_unwind_to_loop(
         else_body~,
         broke~,
         done~,
-        loop_depth~
+        loop_depth~,
       ) => {
         let _ = broke
         let _ = done
@@ -1485,7 +1485,7 @@ fn generator_dispatch_error(
             phase~,
             pending~,
             handler_active~,
-            loop_depth~
+            loop_depth~,
           ) => {
             let _ = else_body
             let _ = pending
@@ -1738,7 +1738,7 @@ fn generator_resume_inner(
         else_body~,
         broke~,
         done~,
-        loop_depth~
+        loop_depth~,
       ) => {
         if done {
           let _ = state.val.frames.pop()
@@ -1898,7 +1898,7 @@ fn generator_resume_inner(
         phase~,
         pending~,
         handler_active~,
-        loop_depth~
+        loop_depth~,
       ) => {
         let _ = handlers
         let _ = loop_depth

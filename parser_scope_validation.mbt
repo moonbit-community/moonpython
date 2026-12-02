@@ -9,7 +9,7 @@ fn scope_decl_after_use_line(body : Array[Stmt]) -> Int32? {
   fn record(stmt : Stmt) -> Unit {
     // Include assignment-expression bindings even inside comprehensions.
     for name in collect_function_local_names([stmt], [], [], []) {
-      seen.add(name)
+      seen.insert(name)
     }
     for
       name in collect_function_local_names(
@@ -19,7 +19,7 @@ fn scope_decl_after_use_line(body : Array[Stmt]) -> Int32? {
         [],
         include_reads=true,
       ) {
-      seen.add(name)
+      seen.insert(name)
     }
   }
   fn walk(stmts : Array[Stmt], line : Int32) -> Int32? {
@@ -31,7 +31,7 @@ fn scope_decl_after_use_line(body : Array[Stmt]) -> Int32? {
             if seen.contains(name) || nonlocals.contains(name) {
               return Some(line)
             }
-            globals.add(name)
+            globals.insert(name)
           }
           None
         }
@@ -40,7 +40,7 @@ fn scope_decl_after_use_line(body : Array[Stmt]) -> Int32? {
             if seen.contains(name) || globals.contains(name) {
               return Some(line)
             }
-            nonlocals.add(name)
+            nonlocals.insert(name)
           }
           None
         }
@@ -64,7 +64,7 @@ fn scope_decl_after_use_line(body : Array[Stmt]) -> Int32? {
         | Stmt::AsyncWith(context~, target~, body~) => {
           record(Stmt::ExprStmt(context))
           if target is Some(name) {
-            seen.add(name)
+            seen.insert(name)
           }
           walk(body, line)
         }
@@ -77,7 +77,7 @@ fn scope_decl_after_use_line(body : Array[Stmt]) -> Int32? {
               record(Stmt::ExprStmt(expr))
             }
             if handler.name is Some(name) {
-              seen.add(name)
+              seen.insert(name)
             }
             if walk(handler.body, line) is Some(line) {
               return Some(line)
@@ -94,7 +94,7 @@ fn scope_decl_after_use_line(body : Array[Stmt]) -> Int32? {
             let captures : Set[String] = Set([])
             let _ = pattern_bindings_unique(case.0, captures)
             for name in captures {
-              seen.add(name)
+              seen.insert(name)
             }
             if case.1 is Some(expr) {
               record(Stmt::ExprStmt(expr))

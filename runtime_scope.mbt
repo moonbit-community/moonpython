@@ -567,7 +567,7 @@ fn collect_function_local_names(
         return_annotation~,
         body~,
         is_generator~,
-        is_async~
+        is_async~,
       ) => {
         add_local(name)
         for dec in decorators {

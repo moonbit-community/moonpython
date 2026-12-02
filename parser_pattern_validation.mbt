@@ -20,7 +20,7 @@ fn pattern_bindings_unique(pattern : Pattern, names : Set[String]) -> Bool {
       if names.contains(name) {
         return false
       }
-      names.add(name)
+      names.insert(name)
       true
     }
     Pattern::Tuple(items) => {

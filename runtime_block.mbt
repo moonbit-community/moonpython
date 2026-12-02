@@ -1879,7 +1879,7 @@ fn eval_block_flow(
         return_annotation~,
         body~,
         is_generator~,
-        is_async~
+        is_async~,
       ) => {
         let _ = type_params
         let decorator_values : Array[Value] = []
