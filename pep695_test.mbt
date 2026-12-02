@@ -31,7 +31,7 @@ fn stmt_summary(stmt : @moonpython.Stmt) -> String {
       return_annotation~,
       body~,
       is_generator~,
-      is_async~
+      is_async~,
     ) => {
       let _ = decorators
       let _ = params
@@ -49,7 +49,7 @@ fn stmt_summary(stmt : @moonpython.Stmt) -> String {
       type_params~,
       bases~,
       keywords~,
-      body~
+      body~,
     ) => {
       let _ = decorators
       let _ = bases

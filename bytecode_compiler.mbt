@@ -1276,7 +1276,7 @@ fn compile_try_except_else(
           return_annotation=_,
           body=nested_body,
           is_generator=_,
-          is_async=_
+          is_async=_,
         ) =>
           // Nested function bodies are allowed to use return/break/continue.
           match validate_except_star_body(nested_body, 0, true) {
@@ -1289,7 +1289,7 @@ fn compile_try_except_else(
           type_params=_,
           bases=_,
           keywords=_,
-          body=nested_body
+          body=nested_body,
         ) =>
           // Nested class bodies are allowed to contain nested defs/loops.
           match validate_except_star_body(nested_body, 0, true) {
@@ -1359,7 +1359,7 @@ fn compile_try_except_else(
           body=try_body,
           handlers=try_handlers,
           else_body=try_else,
-          finally_body=try_finally
+          finally_body=try_finally,
         ) => {
           match validate_except_star_body(try_body, loop_depth, in_nested_def) {
             Ok(_) => ()
@@ -2371,7 +2371,7 @@ fn compile_stmt(
       return_annotation~,
       body~,
       is_generator~,
-      is_async~
+      is_async~,
     ) => {
       // PEP 695 type parameters introduce implicit bindings that are visible to
       // annotations. MoonPython does not yet model those runtime bindings, so
